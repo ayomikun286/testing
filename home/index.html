@@ -1,0 +1,85 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<style>
+.carousel {
+  position: relative;
+  width: 300px;
+  height: 200px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.slides {
+  display: flex;
+  width: 400%; /* 4 slides */
+  transition: transform 0.6s ease;
+}
+
+.slides img {
+  width: 300px;
+  height: 200px;
+}
+
+input[type="radio"] {
+  display: none;
+}
+
+/* Navigation dots */
+.navigation {
+  position: absolute;
+  width: 100%;
+  bottom: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.navigation label {
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* Slide logic */
+#slide1:checked ~ .slides { transform: translateX(0); }
+#slide2:checked ~ .slides { transform: translateX(-300px); }
+#slide3:checked ~ .slides { transform: translateX(-600px); }
+#slide4:checked ~ .slides { transform: translateX(-900px); }
+</style>
+
+</head>
+<body style="display: flex; justify-content: center;align-items: center; height: 100vh; width: 100%;">
+    <div class="carousel">
+  <!-- Hidden radio buttons -->
+  <input type="radio" name="slider" id="slide1" checked>
+  <input type="radio" name="slider" id="slide2">
+  <input type="radio" name="slider" id="slide3">
+  <input type="radio" name="slider" id="slide4">
+
+  <!-- Slides -->
+  <div class="slides">
+    <img src="https://via.placeholder.com/300x200/ff4444/fff" alt="">
+    <img src="https://via.placeholder.com/300x200/44ff44/fff" alt="">
+    <img src="https://via.placeholder.com/300x200/4444ff/fff" alt="">
+    <img src="https://via.placeholder.com/300x200/ffff44/fff" alt="">
+  </div>
+
+  <!-- Navigation dots -->
+  <div class="navigation">
+    <label for="slide1"></label>
+    <label for="slide2"></label>
+    <label for="slide3"></label>
+    <label for="slide4"></label>
+  </div>
+</div>
+    
+</body>
+</html>
